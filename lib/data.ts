@@ -1,6 +1,6 @@
 export const social = {
   github: 'https://github.com/TonyScar47',
-  linkedin: 'https://www.linkedin.com/in/anthonyscarano',
+  linkedin: 'https://www.linkedin.com/in/anthony-scarano',
   credly: 'https://www.credly.com/users/antonio-scarano',
   email: 'scaranoantonio2004@gmail.com',
 };
@@ -56,6 +56,18 @@ export type Credential = {
 
 export const certificates: Credential[] = [
   {
+    name: 'CCNA: Introduction to Networks',
+    issuer: 'Cisco Networking Academy',
+    image: '/certificates/ccna-intro-to-networks.png',
+    date: 'Apr 29, 2021',
+  },
+  {
+    name: 'Introduction to Cybersecurity',
+    issuer: 'Cisco Networking Academy',
+    image: '/certificates/intro-to-cybersecurity.png',
+    date: 'Dec 6, 2020',
+  },
+  {
     name: 'Cybersecurity Fundamentals',
     issuer: 'IBM SkillsBuild',
     image: '/certificates/cybersecurity-fundamentals.png',
@@ -80,18 +92,6 @@ export const certificates: Credential[] = [
     name: 'Cloud Security',
     issuer: 'IBM SkillsBuild',
     image: '/certificates/cloud-security.png',
-  },
-  {
-    name: 'CCNA: Introduction to Networks',
-    issuer: 'Cisco Networking Academy',
-    image: '/certificates/ccna-intro-to-networks.png',
-    date: 'Apr 29, 2021',
-  },
-  {
-    name: 'Introduction to Cybersecurity',
-    issuer: 'Cisco Networking Academy',
-    image: '/certificates/intro-to-cybersecurity.png',
-    date: 'Dec 6, 2020',
   },
 ];
 
