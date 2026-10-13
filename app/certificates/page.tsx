@@ -23,7 +23,7 @@ function CredentialCard({ item, showIssuer = false }: { item: Credential; showIs
       <div className={styles.body}>
         <p className={styles.name}>{item.name}</p>
         {showIssuer && <p className={styles.issuer}>{item.issuer}</p>}
-        {item.date && <p className={styles.date}>Issued {item.date}</p>}
+        {item.date && <p className={styles.date}>{item.date}</p>}
       </div>
     </article>
   );
