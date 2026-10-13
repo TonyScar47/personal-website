@@ -93,6 +93,11 @@ export const certificates: Credential[] = [
     issuer: 'IBM SkillsBuild',
     image: '/certificates/cloud-security.png',
   },
+  {
+    name: 'Incident Response and Systems Forensics',
+    issuer: 'IBM SkillsBuild',
+    image: '/certificates/incident-response-forensics.png',
+  },
 ];
 
 export const courses: Credential[] = [
