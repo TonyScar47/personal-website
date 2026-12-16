@@ -36,8 +36,8 @@ On Cloudflare Pages the build command has to be `npm run build`. With `npx next 
 
 ```
 app/             pages, global styles, sitemap and robots
-components/      bar, window, credentials, desktop screenshot, parity board
-lib/data.ts      every link, project, challenge and certificate on the site
+components/      bar, window, credentials, desktop screenshot
+lib/data.ts      every link, project and certificate on the site
 public/          images and HTTP headers
 scripts/csp.mjs  Content Security Policy
 ```

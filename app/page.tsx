@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import Desktop from '@/components/Desktop';
-import ParityBoard from '@/components/ParityBoard';
 import Window from '@/components/Window';
-import { challenges, site, skills, social } from '@/lib/data';
+import { site, skills, social } from '@/lib/data';
 
 export default function Home() {
   return (
@@ -33,30 +32,11 @@ export default function Home() {
         <Window area="now">
           <h2>Right now</h2>
           <p>
-            I&apos;m writing up the challenges I solved during training, keeping my Arch Linux
-            setup public, and working through security courses.
+            I keep learning security by doing it: CTF challenges, hands-on labs and a lot of trial
+            and error. In between I work on side projects, and the ones worth sharing end up on
+            GitHub.
           </p>
         </Window>
-      </div>
-
-      <div className="heading">
-        <h2>Three challenges from the training</h2>
-        <p>One each from network, hardware and web, with the step that solved it.</p>
-      </div>
-      <div className="tiles tiles--challenges">
-        {challenges.map((challenge) => (
-          <Window as="article" key={challenge.name}>
-            <h3>{challenge.name}</h3>
-            <p className="category">{challenge.category}</p>
-            {challenge.story.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {challenge.board && <ParityBoard />}
-            <p className="more">
-              <a href={challenge.href}>Read the {challenge.name} writeup</a>
-            </p>
-          </Window>
-        ))}
       </div>
 
       <div className="tiles tiles--end">
