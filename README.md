@@ -1,28 +1,19 @@
-# Personal Website
+# Personal website
 
-Source code of my personal website: who I am, what I work on, and the certificates I have earned.
+Source code of [tonyscar47.pages.dev](https://tonyscar47.pages.dev): who I am, what I build and the certificates I have earned.
 
-🔗 **Live:** [tonyscar47.pages.dev](https://tonyscar47.pages.dev)
+The look comes from my own desktop: gaps, borders, rounding and colours are the ones in the Hyprland config of [arch-hypr-rice](https://github.com/TonyScar47/arch-hypr-rice), and the highlighted border follows the mouse as it does there.
 
-## Tech Stack
+## Stack
 
-- **Framework:** Next.js 15 (App Router)
-- **Language:** TypeScript
-- **Styling:** plain CSS and CSS Modules, Catppuccin Mocha palette
-- **Output:** static export
-- **Hosting:** Cloudflare Pages
+- Next.js 15 (App Router) with TypeScript, exported as static files
+- Plain CSS, Catppuccin Mocha palette
+- JetBrains Mono and Atkinson Hyperlegible Next, served from this repository
+- Cloudflare Pages
 
-## Pages
+## Run it
 
-| Route | Content |
-| --- | --- |
-| `/` | Intro, about, projects and contacts |
-| `/projects` | Projects in a timeline layout |
-| `/certificates` | Certificates and courses |
-
-## Getting Started
-
-Requires Node.js 18.18 or later.
+Requires Node.js 20 or later.
 
 ```bash
 git clone https://github.com/TonyScar47/personal-website.git
@@ -31,27 +22,28 @@ npm install
 npm run dev
 ```
 
-The site runs at `http://localhost:3000`.
-
-## Build
+## Build it
 
 ```bash
 npm run build
 ```
 
-The static site is generated in the `out/` directory and can be served by any static host.
+The site is written to `out/`. After the build, `scripts/csp.mjs` hashes the inline scripts of every page and adds a Content Security Policy to `out/_headers`.
 
-## Project Structure
+On Cloudflare Pages the build command has to be `npm run build`. With `npx next build` the site works, but the script does not run and the policy is missing.
+
+## Where things are
 
 ```
-app/            routes, layout and global styles
-components/     Nav, Footer, Prompt, Typewriter, Icons
-lib/data.ts     links, roles, skills, projects and certificates
-public/         favicon and certificate images
+app/             pages, global styles, sitemap and robots
+components/      bar, window, credentials, desktop screenshot, parity board
+lib/data.ts      every link, project, challenge and certificate on the site
+public/          images and HTTP headers
+scripts/csp.mjs  Content Security Policy
 ```
 
-All the content shown on the site lives in `lib/data.ts`.
+To add a certificate, put a 152×152 WebP in `public/certificates/` and an entry in `lib/data.ts`.
 
 ## License
 
-© Antonio Scarano. All rights reserved.
+© Antonio Scarano. All rights reserved. The fonts are under the SIL Open Font License, included in `app/fonts/`.

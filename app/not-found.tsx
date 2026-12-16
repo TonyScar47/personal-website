@@ -1,17 +1,14 @@
 import Link from 'next/link';
-import Prompt from '@/components/Prompt';
+import Window from '@/components/Window';
 
 export default function NotFound() {
   return (
-    <section className="section">
-      <div className="container">
-        <Prompt path="~" command="cat 404" />
-        <h2>404: not found</h2>
-        <p className="muted">This page doesn&apos;t exist.</p>
-        <p className="more-link">
-          <Link href="/">← back home</Link>
-        </p>
-      </div>
-    </section>
+    <Window active>
+      <h1>There is no page here</h1>
+      <p>The link may be old, or the address may have a typo.</p>
+      <p>
+        <Link href="/">Go to the home page</Link>
+      </p>
+    </Window>
   );
 }

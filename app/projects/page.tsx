@@ -1,46 +1,45 @@
 import type { Metadata } from 'next';
-import Prompt from '@/components/Prompt';
-import { projects } from '@/lib/data';
-import styles from './projects.module.css';
+import Desktop from '@/components/Desktop';
+import Window from '@/components/Window';
+import { projects, social } from '@/lib/data';
 
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Projects by Antonio Scarano (TonyScar47): CTF writeups, Linux ricing and automation.',
+    'Projects by Antonio Scarano: CyberChallenge.IT writeups, an automated Arch Linux setup and a Windows 11 theming guide.',
 };
 
 export default function ProjectsPage() {
   return (
-    <section className="section">
-      <div className="container">
-        <Prompt path="~/projects" command="git log --graph" />
-        <h2>Projects</h2>
-
-        <div className={styles.timeline}>
-          {projects.map((p, i) => {
-            const side = i % 2 === 0 ? styles.right : styles.left;
-            return (
-              <div className={`${styles.item} ${side}`} key={p.name}>
-                <span className={styles.node}>{String(i + 1).padStart(2, '0')}</span>
-                <article className={styles.card}>
-                  <div className={styles.cardHead}>
-                    <a className={styles.title} href={p.href} target="_blank" rel="noopener">
-                      {p.name}
-                    </a>
-                    {p.featured && <span className="badge-featured">featured</span>}
-                  </div>
-                  <p className={styles.desc}>{p.desc}</p>
-                  <div className={styles.tags}>
-                    {p.tags.map((t) => (
-                      <span className="tag" key={t}>{t}</span>
-                    ))}
-                  </div>
-                </article>
-              </div>
-            );
-          })}
-        </div>
+    <>
+      <div className="heading heading--page">
+        <h1>Projects</h1>
+        <p>
+          The code and the documentation are on <a href={social.github}>GitHub</a>.
+        </p>
       </div>
-    </section>
+      <div className="tiles tiles--projects">
+        {projects.map((project, index) => (
+          <Window
+            as="article"
+            key={project.name}
+            active={index === 0}
+            className={project.screenshot ? 'window--wide' : undefined}
+          >
+            <div className="stack">
+              <h2>{project.name}</h2>
+              <p className="lead">{project.summary}</p>
+              {project.details.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p className="more">
+                <a href={project.href}>Open {project.name} on GitHub</a>
+              </p>
+            </div>
+            {project.screenshot && <Desktop sizes="(max-width: 900px) 100vw, 50vw" lazy />}
+          </Window>
+        ))}
+      </div>
+    </>
   );
 }

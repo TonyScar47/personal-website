@@ -1,47 +1,56 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
-import Nav from '@/components/Nav';
+import localFont from 'next/font/local';
+import Bar from '@/components/Bar';
 import Footer from '@/components/Footer';
+import { site } from '@/lib/data';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+const atkinson = localFont({
+  src: './fonts/atkinson-next.woff2',
+  weight: '200 800',
+  variable: '--font-text',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+const jetbrainsMono = localFont({
+  src: './fonts/jetbrains-mono.woff2',
+  weight: '100 800',
+  variable: '--font-mono',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tonyscar47.pages.dev'),
+  metadataBase: new URL(site.url),
   title: {
-    default: 'TonyScar47 | Antonio Scarano',
-    template: '%s | TonyScar47',
+    default: `${site.name} (${site.handle})`,
+    template: `%s | ${site.name}`,
   },
   description:
-    'Antonio Scarano (TonyScar47), Computer Science & Automation Engineering student and CTF player. Projects and certifications.',
+    'Antonio Scarano, Computer Science & Automation Engineering student in Bari and CyberChallenge.IT 2026 national finalist. Writeups, projects and certificates.',
+  alternates: { canonical: './' },
   icons: { icon: '/favicon.svg' },
   openGraph: {
-    title: 'TonyScar47 | Antonio Scarano',
-    description: 'Computer Science & Automation Engineering student and CTF player.',
     type: 'website',
+    url: './',
+    siteName: site.name,
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Antonio Scarano, TonyScar47' }],
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
   themeColor: '#1e1e2e',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${atkinson.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <Nav />
-        <main>{children}</main>
+        <a className="skip" href="#content">Skip to content</a>
+        <Bar />
+        <main id="content">{children}</main>
         <Footer />
       </body>
     </html>
