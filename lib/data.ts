@@ -11,53 +11,10 @@ export const social = {
   email: 'scaranoantonio2004@gmail.com',
 };
 
-const writeups =
-  'https://github.com/TonyScar47/Cyb3rChall3ng3/blob/main/Challenges/Training%20Challenges';
-
 export const skills = [
   { label: 'Languages', items: ['C / C++', 'Python', 'Bash'] },
   { label: 'Security', items: ['Web', 'Network', 'Access control', 'Pwn / bin-exp', 'OSINT'] },
   { label: 'Tools', items: ['Git', 'Wireshark', 'nmap', 'Insomnia', 'Docker'] },
-];
-
-export type Challenge = {
-  name: string;
-  category: string;
-  story: string[];
-  board?: boolean;
-  href: string;
-};
-
-export const challenges: Challenge[] = [
-  {
-    name: 'Dreamliner',
-    category: 'Network',
-    story: [
-      'A packet capture of someone landing a plane in a browser game. I replayed the game on the live server and could not get the plane onto the runway.',
-      'Then I did the maths. Every command moves the plane by an odd number of cells, and ten odd moves always add up to an even number. Plane on 23, runway on 0: that board cannot be won.',
-      'I asked the server for a new board until the two cells had the same parity, and landed.',
-    ],
-    board: true,
-    href: `${writeups}/NetworkSecurity1/NS_1.07_Dreamliner.md`,
-  },
-  {
-    name: 'Undocumented instruction',
-    category: 'Hardware',
-    story: [
-      'The processor manual lists 17 instructions. The control unit decodes 18.',
-      'The names in the VHDL were scrambled on purpose, so I identified each instruction by its control word. The extra one looks like an ordinary branch, but it jumps to an address taken from a register.',
-    ],
-    href: `${writeups}/HardwareSecurity1/HW_1.03_UndocumentedInstruction.md`,
-  },
-  {
-    name: '302camo',
-    category: 'Web',
-    story: [
-      'An image proxy signs every URL, so I could not point it at localhost myself.',
-      'I gave it a URL on my own server, which it signed, and my server answered with a redirect to localhost. The proxy checked the signature once and followed the redirect without asking again.',
-    ],
-    href: `${writeups}/WebSecurity1/WS_1.06_302camo.md`,
-  },
 ];
 
 export type Project = {
